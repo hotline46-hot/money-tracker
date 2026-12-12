@@ -473,6 +473,12 @@ const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const mkey=(y,m)=>y+'-'+pad(m+1);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmtAmtStr=t=>{t=String(t).replace(/[^\d.]/g,'');const i=t.indexOf('.');let a=i<0?t:t.slice(0,i),d=i<0?null:t.slice(i+1).replace(/\./g,'').slice(0,2);
+ a=a.replace(/^0+(?=\d)/,'');if(a===''&&d!==null)a='0';return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d!==null?'.'+d:'')};
+const fmtAmt=v=>v===''||v==null?'':fmtAmtStr(String(Math.round(Number(v)*100)/100));
+function liveAmt(el){el.addEventListener('input',()=>{const pos=el.selectionStart??el.value.length;
+ const digitsBefore=el.value.slice(0,pos).replace(/[^\d.]/g,'').length;const out=fmtAmtStr(el.value);el.value=out;
+ let n=0,c=0;while(c<out.length&&n<digitsBefore){if(/[\d.]/.test(out[c]))n++;c++}try{el.setSelectionRange(c,c)}catch(e){}})}
 const parseAmt=s=>Math.round(parseFloat(String(s).replace(/[, ฿]/g,''))*100)/100;
 const MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const MF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -618,10 +624,11 @@ function renderAcc(bl,tm,dl,td){
  $('dstats').innerHTML=stat('หนี้คงเหลือรวม',money(td),td>0?'out':'')+stat('จ่ายไปแล้ว',money(paid),'in')+stat('หนี้ที่ยังค้าง',openN+' รายการ')+stat('ปิดหนี้แล้ว',(setup.debts.length-openN)+' รายการ');
 }
 
+liveAmt($('amt'));liveAmt($('e-amt'));
 /* greeting & quick amounts */
 {const h=new Date().getHours();$('hello').textContent=h<5?'สวัสดีตอนดึก':h<12?'สวัสดีตอนเช้า':h<17?'สวัสดีตอนบ่าย':h<20?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ'}
 $('quick').innerHTML=[20,50,100,500,1000].map(v=>`<button type="button" data-q="${v}">+${nf.format(v)}</button>`).join('');
-$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const cur=parseAmt($('amt').value)||0;$('amt').value=String(Math.round((cur+Number(b.dataset.q))*100)/100);$('err').textContent='';debtHint()};
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const cur=parseAmt($('amt').value)||0;$('amt').value=fmtAmt(cur+Number(b.dataset.q));$('err').textContent='';debtHint()};
 
 /* hide amounts */
 const EYE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -674,7 +681,7 @@ for(const b of document.querySelectorAll('.type button'))b.onclick=()=>setType(b
 function openSheet(it,pre={}){ed=it||null;$('err').textContent='';slipRef=it&&it.ref||'';$('slipst').textContent='';$('slipst').className='slipst';
  $('sht').textContent=it?'แก้ไขรายการ':pre.t==='tr'?'โอนเงินระหว่างบัญชี':pre.dt?'จ่ายหนี้':'เพิ่มรายการ';$('del').hidden=!it;
  ft=it?it.t:pre.t||'out';fc=it?it.c:pre.c||last[ft]||'food';
- $('amt').value=it?String(it.a):'';$('note').value=it?it.n:'';
+ $('amt').value=it?fmtAmt(it.a):'';$('note').value=it?it.n:'';
  const w=it?wOf(it):last.w&&accs().some(a=>a.id===last.w)?last.w:accs()[0].id;
  $('wsel').innerHTML=accOpts(w);$('wsel').value=w;
  const w2=it&&it.w2?it.w2:(accs().find(a=>a.id!==w)||accs()[0]).id;
@@ -716,7 +723,7 @@ function openEdit(mode,id){em=mode;eid=id||null;$('e-err').textContent='';
  $('e-name').placeholder=acc?'เช่น เงินสดในกระเป๋า, กสิกร, SCB':'เช่น ผ่อนมือถือ, ยืมพี่ชาย, บัตรเครดิต';
  $('e-amtl').textContent=acc?'ยอดเงินตั้งต้น (ก่อนเริ่มบันทึก)':'ยอดหนี้ทั้งหมด';
  $('e-hint').textContent=acc?'ใส่ยอดเงินที่มีอยู่ตอนเริ่มบันทึก รายรับ รายจ่าย และการโอนที่บันทึกจะบวกลบจากยอดนี้ให้เอง':'ยอดนี้จะลดลงเมื่อบันทึกรายจ่ายหมวด “ชำระหนี้” ที่เลือกหนี้รายการนี้';
- $('e-name').value=x?x.n:'';$('e-amt').value=x?String(x.o):'';$('e-note').value=x&&x.note||'';
+ $('e-name').value=x?x.n:'';$('e-amt').value=x?fmtAmt(x.o):'';$('e-note').value=x&&x.note||'';
  ek=acc?(x?x.k:'cash'):(x&&x.k?x.k:'credit');drawKinds();$('e-del').hidden=!x;
  $('modal2').classList.add('open');setTimeout(()=>$('e-name').focus(),150)}
 function closeEdit(){$('modal2').classList.remove('open')}
@@ -771,7 +778,7 @@ If the image is not a transfer slip or receipt, reply {"is_slip":false}.`;
   const r=await sampleFn.json(prompt,{images:[file]});
   if(!r||typeof r!=='object'||r.is_slip===false){slipSay('รูปนี้ไม่ใช่สลิปโอนเงิน ลองเลือกรูปใหม่','bad');return}
   const t=r.direction==='in'?'in':'out';setType(t);
-  const a=Number(r.amount);if(a>0)$('amt').value=String(Math.round(a*100)/100);
+  const a=Number(r.amount);if(a>0)$('amt').value=fmtAmt(a);
   if(/^\d{4}-\d\d-\d\d$/.test(r.date||'')){let [y,m,d]=r.date.split('-').map(Number);if(y>2400)y-=543;const ds=y+'-'+pad(m)+'-'+pad(d);if(m>=1&&m<=12&&d>=1&&d<=31)$('date').value=ds}
   const c=String(r.category||'');if(CM[t+':'+c])fc=c;
   if(r.account&&accs().some(x=>x.id===r.account))$('wsel').value=r.account;
