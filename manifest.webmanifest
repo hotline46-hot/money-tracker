@@ -1,6 +1,6 @@
 {
-  "name": "บันทึกรายรับรายจ่าย",
-  "short_name": "รายรับรายจ่าย",
+  "name": "MY MONEY",
+  "short_name": "MY MONEY",
   "description": "บันทึกรายรับ รายจ่าย กระเป๋าเงิน และหนี้ ในมือถือ",
   "lang": "th",
   "start_url": "./",
