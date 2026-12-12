@@ -41,7 +41,7 @@ header{background:radial-gradient(120% 90% at 100% 0,var(--glow) 0,transparent 6
 .mon{display:flex;align-items:center;background:#ffffff1f;border-radius:999px;padding:2px}
 .mon button{width:40px;height:40px;border:0;background:transparent;border-radius:999px;display:grid;place-items:center;color:#fff}
 .mon button:hover{background:#ffffff26}
-.mon span{font-weight:500;font-size:14px;min-width:7em;text-align:center}
+.mon span{font-weight:500;font-size:14px;min-width:7em;text-align:center;white-space:nowrap}
 .bal{margin-top:18px}
 .bal small{opacity:.8;font-size:14px}
 .bal b{display:block;font-size:clamp(38px,11vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
@@ -251,7 +251,15 @@ section{padding-bottom:calc(130px + var(--safe))}
 :root[data-c=pink] .tabbar button[aria-selected=true],:root[data-c=mint] .tabbar button[aria-selected=true]{color:var(--blue)}
 .gear{width:40px;height:40px;border:0;border-radius:999px;background:#ffffff1f;color:#fff;display:grid;place-items:center}
 .gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco svg{position:absolute;fill:var(--dc,#fff);opacity:var(--do,.22);animation:fl 6s ease-in-out infinite alternate}
+.deco svg.st{fill:none;stroke:var(--dc,#fff);stroke-width:1.6;stroke-linecap:round}
+@keyframes fl{to{transform:translateY(-8px) rotate(6deg)}}
+.festchip{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:1px 8px 1px 6px;border-radius:999px;background:#ffffff26;font-size:12px;opacity:1;vertical-align:1px}
+.festchip svg{width:13px;height:13px;fill:currentColor}
+@media(max-width:420px){.mon span{min-width:5.6em;font-size:13px}.mon button{width:34px}.tl1{gap:4px}.eye,.gear{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.deco svg{animation:none}}
 .swatches button{border:2px solid transparent;background:var(--soft);border-radius:18px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500}
 .swatches button i{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 6px 14px -6px var(--b)}
 .swatches button[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
@@ -269,6 +277,7 @@ section{padding-bottom:calc(130px + var(--safe))}
 </head>
 <body>
 <header>
+ <div class="deco" id="deco" aria-hidden="true"></div>
  <div class="wrap">
   <div class="top">
    <div class="tl1"><h1 id="title"><span class="hello" id="hello">สวัสดี</span>MY MONEY</h1><button class="eye" id="eye" aria-label="ซ่อนยอดเงิน" aria-pressed="false"></button><button class="gear" id="gear" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
@@ -605,7 +614,7 @@ function render(){
  const mi=all.filter(inMonth);
  const ti=sum(mi,'in'),to=sum(mi,'out'),b=ti-to;
  const isNow=Y===now.getFullYear()&&M===now.getMonth();
- $('mlabel').textContent=`${MF[M]} ${Y+543}`;
+ $('mlabel').textContent=innerWidth<420?`${MN[M]} ${Y+543}`:`${MF[M]} ${Y+543}`;
  $('ballabel').textContent=isNow?'คงเหลือเดือนนี้':`คงเหลือ ${MF[M]}`;
  countTo($('bal'),b,money);$('bal').style.color=b<0?'var(--out)':'';
  $('tin').textContent=money(ti);$('tout').textContent=money(to);
@@ -684,13 +693,47 @@ $('quick').innerHTML=[20,50,100,500,1000].map(v=>`<button type="button" data-q="
 $('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const cur=parseAmt($('amt').value)||0;$('amt').value=fmtAmt(cur+Number(b.dataset.q));$('err').textContent='';debtHint()};
 
 /* themes */
-const THEMES=[{id:'blue',n:'น้ำเงิน',a:'#3b63ff',b:'#0a1f86'},{id:'pink',n:'ชมพู',a:'#ff5c8d',b:'#7a1240'},{id:'mint',n:'มิ้นต์',a:'#19c39a',b:'#064e3b'},{id:'night',n:'ดำทอง',a:'#3a4155',b:'#07080c'}];
-let theme=ls.get('iet.theme',{c:'blue',m:'auto'});
+/* festivals: auto theme by date */
+const FS={
+ star:'M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z',
+ snow:'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2',
+ lantern:'M9 3h6v2H9zM7 6.5C4 8 4 17 7 18.5h10c3-1.5 3-10.5 0-12zM9 19h6v2H9zM12 21v2.5',
+ heart:'M12 21s-8.5-5.2-8.5-11.5A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21z',
+ drop:'M12 2C8 8 5 11.5 5 15.2a7 7 0 0 0 14 0C19 11.5 16 8 12 2z',
+ moon:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
+ krathong:'M2 15h20l-3.5 5h-13zM12 3c-1.8 2.8-4.5 5.5-4.5 9.5h9C16.5 8.5 13.8 5.8 12 3zM6.5 12.5c-1.5-1-3-1.4-4-1.2.4 1.6 1.7 3 3.6 3.7M17.5 12.5c1.5-1 3-1.4 4-1.2-.4 1.6-1.7 3-3.6 3.7',
+ flower:'M12 3.5a3 3 0 0 1 0 6 3 3 0 0 1 0-6zM3.5 12a3 3 0 0 1 6 0 3 3 0 0 1-6 0zM14.5 12a3 3 0 0 1 6 0 3 3 0 0 1-6 0zM12 14.5a3 3 0 0 1 0 6 3 3 0 0 1 0-6zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+ crown:'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z'};
+const CNY={2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03',2031:'01-23',2032:'02-11'};
+const LOY={2026:'11-24',2027:'11-13',2028:'11-02',2029:'11-21',2030:'11-10',2031:'10-30',2032:'11-17'};
+const FEST=[
+ {id:'father',n:'วันพ่อ',a:'#ffcf33',b:'#8a5a00',g:'#ffe680',dc:'#fff3b0',ic:'crown',deco:['flower','flower','star'],on:(y,md)=>md>='12-03'&&md<='12-05'},
+ {id:'xmas',n:'คริสต์มาสและปีใหม่',a:'#1f7a55',b:'#0b2b22',g:'#33a874',dc:'#ffe9a8',ic:'star',deco:['snow','star','snow','star','snow','star'],on:(y,md)=>md>='12-01'||md<='01-05'},
+ {id:'cny',n:'ตรุษจีน',a:'#d7262e',b:'#6b0010',g:'#ffb300',dc:'#ffd54f',ic:'lantern',deco:['lantern','lantern','star','lantern'],on:(y,md)=>near(y,CNY,-4,6)},
+ {id:'love',n:'วาเลนไทน์',a:'#ff4f86',b:'#8a1240',g:'#ff9ec0',dc:'#fff',ic:'heart',deco:['heart','heart','heart','star'],on:(y,md)=>md>='02-10'&&md<='02-15'},
+ {id:'songkran',n:'สงกรานต์',a:'#0fb5e6',b:'#05507a',g:'#7fe7ff',dc:'#e6fbff',ic:'drop',deco:['drop','drop','drop','flower','drop'],on:(y,md)=>md>='04-08'&&md<='04-17'},
+ {id:'mother',n:'วันแม่',a:'#3d8bff',b:'#0b2f7a',g:'#a8d0ff',dc:'#fff',ic:'flower',deco:['flower','flower','flower','star'],on:(y,md)=>md>='08-10'&&md<='08-12'},
+ {id:'loy',n:'ลอยกระทง',a:'#2a3a8f',b:'#070b2a',g:'#ffcc66',dc:'#ffe08a',ic:'krathong',deco:['moon','krathong','star','krathong','star'],on:(y,md)=>near(y,LOY,-3,1)}];
+function near(y,T,a,b){const d=T[y];if(!d)return false;const [m,dd]=d.split('-').map(Number);const c=new Date(y,m-1,dd),n=new Date(y,new Date().getMonth(),new Date().getDate());const diff=Math.round((n-c)/864e5);return diff>=a&&diff<=b}
+function festNow(){const d=new Date(),y=d.getFullYear(),md=pad(d.getMonth()+1)+'-'+pad(d.getDate());return FEST.find(f=>f.on(y,md))||null}
+const DECO_POS=[[80,10,40],[91,44,20],[63,24,15],[86,74,28],[6,80,18],[44,6,13],[30,62,11]];
+function drawDeco(f){const el=$('deco');if(!f){el.innerHTML='';return}
+ el.innerHTML=f.deco.map((k,i)=>{const [x,y,z]=DECO_POS[i%DECO_POS.length];const st=k==='snow';
+  return `<svg viewBox="0 0 24 24" class="${st?'st':''}" style="left:${x}%;top:${y}%;width:${z}px;height:${z}px;--dc:${f.dc};animation-delay:${-i*1.3}s;${k==='moon'?'--do:.35;':''}"><path d="${FS[k]}"/></svg>`}).join('')}
+const THEMES=[{id:'fest',n:'ตามเทศกาล'},{id:'blue',n:'น้ำเงิน',a:'#3b63ff',b:'#0a1f86'},{id:'pink',n:'ชมพู',a:'#ff5c8d',b:'#7a1240'},{id:'mint',n:'มิ้นต์',a:'#19c39a',b:'#064e3b'},{id:'night',n:'ดำทอง',a:'#3a4155',b:'#07080c'}];
+let theme=ls.get('iet.theme',{c:'fest',m:'auto'});
 const META=document.querySelector('meta[name=theme-color]');
 function applyTheme(){const r=document.documentElement;
- if(theme.c==='blue')delete r.dataset.c;else r.dataset.c=theme.c;
+ const f=theme.c==='fest'?festNow():null;
+ for(const k of ['--blue','--blue2','--blue3','--glow'])r.style.removeProperty(k);
+ if(theme.c==='blue'||theme.c==='fest')delete r.dataset.c;else r.dataset.c=theme.c;
+ if(f){r.style.setProperty('--blue',f.a);r.style.setProperty('--blue2',f.b);r.style.setProperty('--blue3',f.a);r.style.setProperty('--glow',f.g)}
+ drawDeco(f);
+ const hello=$('hello');hello.querySelector('.festchip')?.remove();
+ if(f){const c=document.createElement('span');c.className='festchip';c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${FS[f.ic]}"/></svg>`;c.append(f.n);hello.append(c)}
+ const fs=festNow();THEMES[0].a=fs?fs.a:'#3b63ff';THEMES[0].b=fs?fs.b:'#0a1f86';
  if(theme.m==='auto'){if(r.dataset.theme&&r.dataset.myt)delete r.dataset.theme;delete r.dataset.myt}else{r.dataset.theme=theme.m;r.dataset.myt='1'}
- if(META)META.content=(THEMES.find(t=>t.id===theme.c)||THEMES[0]).b;
+ if(META)META.content=f?f.b:(THEMES.find(t=>t.id===theme.c)||THEMES[1]).b;
  $('swatches').innerHTML=THEMES.map(t=>`<button data-t="${t.id}" style="--a:${t.a};--b:${t.b}" aria-pressed="${t.id===theme.c}"><i></i>${t.n}</button>`).join('');
  for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===theme.m)}
 $('swatches').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;theme.c=b.dataset.t;ls.set('iet.theme',theme);applyTheme()};
