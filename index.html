@@ -180,6 +180,55 @@ textarea.f{height:120px;padding:10px;font-size:13px;font-family:monospace}
 .slipst{font-size:13.5px;margin:6px 2px 0;color:var(--mute)}.slipst.ok{color:var(--in)}.slipst.bad{color:var(--out)}
 .sq{height:46px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:light-dark(var(--blue),#8fa6ff);display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap}
 .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* ---- v6: modern pass ---- */
+.ic{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 58%,color-mix(in srgb,var(--c) 82%,#000) 100%);color:#fff;border-radius:15px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 75%,transparent),inset 0 1px 0 #ffffff55}
+.ic svg{stroke-width:2;filter:drop-shadow(0 1px 1px #0000002e)}
+.ic svg .d{fill:#fff;opacity:.3}
+.empty .ic{--c:#3b63ff}
+header{position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header::before{width:260px;height:260px;right:-80px;top:-90px;background:radial-gradient(circle,#ffffff2e,transparent 70%)}
+header::after{width:200px;height:200px;left:-70px;bottom:-110px;background:radial-gradient(circle,#ffd60a2a,transparent 70%)}
+header .wrap{position:relative;z-index:1}
+.hello{font-size:13px;opacity:.78;display:block;line-height:1.2;font-weight:400;font-family:"IBM Plex Sans Thai",sans-serif}
+.io div{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.io .dot{border-radius:50%}
+.wealth{border-radius:22px;box-shadow:0 10px 30px -12px #0f172a40,0 2px 6px #0f172a0f}
+.day{border-radius:22px;padding:6px 14px 4px;animation:up .28s ease both}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+.dh{align-items:center}
+.dh span:first-child{color:var(--ink);font-weight:600;font-size:14px}
+.dh span:last-child{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:12.5px}
+.row{padding:11px 2px}
+.amt{font-size:16.5px}
+.amt.out{color:var(--ink)}
+.stat{border-radius:20px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.panel{border-radius:22px;padding:16px}
+.card,.debt{border-radius:22px}
+.big{background:radial-gradient(120% 100% at 100% 0,#2b3a67 0,transparent 55%),linear-gradient(160deg,#121521,#262c3d)}
+/* floating tab bar */
+.tabbar{inset-inline:12px;bottom:calc(10px + var(--safe));padding:0;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:26px;box-shadow:0 12px 34px -10px #0f172a4d,0 2px 6px #0f172a14;max-width:600px;margin:0 auto}
+.tabbar .in{height:66px;align-items:center}
+.tabbar button{height:58px;border-radius:18px;margin:0 2px}
+.tabbar button[aria-selected=true]{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.tabbar .plus span{width:54px;height:54px;border-radius:18px;transform:none;background:linear-gradient(150deg,#ffe45c,#ffc800);box-shadow:0 8px 18px -6px #ffb80099}
+.tabbar .plus{background:none!important}
+section{padding-bottom:calc(130px + var(--safe))}
+.toast{bottom:calc(100px + var(--safe))}
+/* sheet */
+.sheet{border-radius:28px 28px 0 0;box-shadow:0 -10px 40px #0f172a33}
+.amtin{background:linear-gradient(150deg,color-mix(in srgb,var(--blue) 8%,var(--soft)),var(--soft));padding:12px 18px;border:1.5px solid transparent;transition:border-color .15s}
+.amtin:focus-within{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.quick{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;font-family:"Prompt",sans-serif}
+.quick button:active{background:var(--soft)}
+.cats button{border-radius:18px}
+.cats button .ic{width:48px;height:48px;border-radius:16px;transition:transform .15s}
+.cats button[aria-pressed=true]{border-color:transparent;background:color-mix(in srgb,var(--c) 11%,transparent)}
+.cats button[aria-pressed=true] .ic{transform:scale(1.06);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.save{border-radius:18px;background:linear-gradient(150deg,#3b63ff,var(--blue));letter-spacing:.01em}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -188,7 +237,7 @@ textarea.f{height:120px;padding:10px;font-size:13px;font-family:monospace}
 <header>
  <div class="wrap">
   <div class="top">
-   <div class="tl1"><h1 id="title">รายรับรายจ่าย</h1><button class="eye" id="eye" aria-label="ซ่อนยอดเงิน" aria-pressed="false"></button></div>
+   <div class="tl1"><h1 id="title"><span class="hello" id="hello">สวัสดี</span>รายรับรายจ่าย</h1><button class="eye" id="eye" aria-label="ซ่อนยอดเงิน" aria-pressed="false"></button></div>
    <div class="mon">
     <button id="prev" aria-label="เดือนก่อน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span id="mlabel">เดือนนี้</span>
@@ -295,6 +344,7 @@ textarea.f{height:120px;padding:10px;font-size:13px;font-family:monospace}
    <button type="button" data-t="tr" aria-pressed="false">โอน</button>
   </div>
   <div class="amtin"><span class="num">฿</span><input id="amt" class="num" inputmode="decimal" placeholder="0" aria-label="จำนวนเงิน" autocomplete="off"></div>
+  <div class="quick" id="quick"></div>
   <div class="err" id="err"></div>
   <div id="catbox"><label class="l">หมวดหมู่</label><div class="cats" id="catpick"></div></div>
   <div id="debtbox" hidden><label class="l" for="dsel">จ่ายหนี้รายการไหน</label><select class="f" id="dsel"></select><p class="hint" id="dhint"></p></div>
@@ -554,6 +604,11 @@ function renderAcc(bl,tm,dl,td){
  const paid=Object.values(dl).reduce((s,v)=>s+v.paid,0),openN=Object.values(dl).filter(v=>v.left>0).length;
  $('dstats').innerHTML=stat('หนี้คงเหลือรวม',money(td),td>0?'out':'')+stat('จ่ายไปแล้ว',money(paid),'in')+stat('หนี้ที่ยังค้าง',openN+' รายการ')+stat('ปิดหนี้แล้ว',(setup.debts.length-openN)+' รายการ');
 }
+
+/* greeting & quick amounts */
+{const h=new Date().getHours();$('hello').textContent=h<5?'สวัสดีตอนดึก':h<12?'สวัสดีตอนเช้า':h<17?'สวัสดีตอนบ่าย':h<20?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ'}
+$('quick').innerHTML=[20,50,100,500,1000].map(v=>`<button type="button" data-q="${v}">+${nf.format(v)}</button>`).join('');
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const cur=parseAmt($('amt').value)||0;$('amt').value=String(Math.round((cur+Number(b.dataset.q))*100)/100);$('err').textContent=''};
 
 /* hide amounts */
 const EYE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
