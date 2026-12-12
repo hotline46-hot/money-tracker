@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f4f8,#0e1014);--card:light-dark(#ffffff,#181b21);--ink:light-dark(#0f172a,#eef1f6);--mute:light-dark(#667085,#98a2b3);
 --soft:light-dark(#eef1f6,#22262e);--line:light-dark(#e6e9f0,#272b33);
---blue:#1537d1;--blue2:#0a1f86;--acc:#ffd60a;--accink:#111;
+--blue:#1537d1;--blue2:#0a1f86;--blue3:#3b63ff;--glow:#2f5bff;--acc:#ffd60a;--accink:#111;
 --in:light-dark(#0e9f5a,#3ddc8c);--out:light-dark(#e5384b,#ff6b7a);
 --sh:light-dark(0 1px 2px #0f172a0d,0 4px 18px #0f172a12,0 1px 2px #0006);--safe:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -31,7 +31,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 /* hero */
-header{background:radial-gradient(120% 90% at 100% 0,#2f5bff 0,transparent 60%),linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 54px;border-radius:0 0 28px 28px}
+header{background:radial-gradient(120% 90% at 100% 0,var(--glow) 0,transparent 60%),linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 54px;border-radius:0 0 28px 28px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .top h1{font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
 .tl1{display:flex;align-items:center;gap:6px}
@@ -69,7 +69,7 @@ header{background:radial-gradient(120% 90% at 100% 0,#2f5bff 0,transparent 60%),
 .dh{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;padding:10px 2px 4px}
 .dh span:last-child{font-weight:600}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;border:0;border-top:1px solid var(--line);background:none;text-align:start;border-radius:0}
-.dh+.row{border-top:0}
+.dh+.row,.dh+.sw .row{border-top:0}
 .row:hover .rt b{text-decoration:underline;text-decoration-color:var(--line)}
 .rt{flex:1;display:block}
 .rt b{display:block;font-weight:500;font-size:15.5px;line-height:1.3}
@@ -198,7 +198,7 @@ textarea.f{height:120px;padding:10px;font-size:13px;font-family:monospace}
 .ic{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 58%,color-mix(in srgb,var(--c) 82%,#000) 100%);color:#fff;border-radius:15px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 75%,transparent),inset 0 1px 0 #ffffff55}
 .ic svg{stroke-width:2;filter:drop-shadow(0 1px 1px #0000002e)}
 .ic svg .d{fill:#fff;opacity:.3}
-.empty .ic{--c:#3b63ff}
+.empty .ic{--c:var(--blue3)}
 header{position:relative;overflow:hidden}
 header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 header::before{width:260px;height:260px;right:-80px;top:-90px;background:radial-gradient(circle,#ffffff2e,transparent 70%)}
@@ -242,7 +242,27 @@ section{padding-bottom:calc(130px + var(--safe))}
 .cats button .ic{width:48px;height:48px;border-radius:16px;transition:transform .15s}
 .cats button[aria-pressed=true]{border-color:transparent;background:color-mix(in srgb,var(--c) 11%,transparent)}
 .cats button[aria-pressed=true] .ic{transform:scale(1.06);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
-.save{border-radius:18px;background:linear-gradient(150deg,#3b63ff,var(--blue));letter-spacing:.01em}
+.save{border-radius:18px;background:linear-gradient(150deg,var(--blue3),var(--blue));letter-spacing:.01em}
+/* themes */
+:root[data-c=pink]{--blue:#d6336c;--blue2:#7a1240;--blue3:#ff5c8d;--glow:#ff7aa5}
+:root[data-c=mint]{--blue:#0b8f6f;--blue2:#064e3b;--blue3:#19c39a;--glow:#34d3a8}
+:root[data-c=night]{--blue:#232837;--blue2:#07080c;--blue3:#3a4155;--glow:#5a4a1a;--acc:#f5c542}
+:root[data-c=night] .tabbar button[aria-selected=true]{color:light-dark(#111,#f5c542)}
+:root[data-c=pink] .tabbar button[aria-selected=true],:root[data-c=mint] .tabbar button[aria-selected=true]{color:var(--blue)}
+.gear{width:40px;height:40px;border:0;border-radius:999px;background:#ffffff1f;color:#fff;display:grid;place-items:center}
+.gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swatches button{border:2px solid transparent;background:var(--soft);border-radius:18px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.swatches button i{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 6px 14px -6px var(--b)}
+.swatches button[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+/* swipe to delete */
+.sw{position:relative;overflow:hidden;border-radius:12px}
+.swdel{position:absolute;inset:1px 0;background:var(--out);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:18px;font-weight:600;font-size:14px;border-radius:12px;opacity:0}
+.sw .row{position:relative;background:var(--card);touch-action:pan-y;transition:transform .2s ease}
+.sw.drag .row{transition:none}
+.sw.drag .swdel,.sw.gone .swdel{opacity:1}
+.sw.gone{max-height:0!important;transition:max-height .25s ease .15s}
+.sw.gone .row{transform:translateX(-110%)!important}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -251,7 +271,7 @@ section{padding-bottom:calc(130px + var(--safe))}
 <header>
  <div class="wrap">
   <div class="top">
-   <div class="tl1"><h1 id="title"><span class="hello" id="hello">สวัสดี</span>MY MONEY</h1><button class="eye" id="eye" aria-label="ซ่อนยอดเงิน" aria-pressed="false"></button></div>
+   <div class="tl1"><h1 id="title"><span class="hello" id="hello">สวัสดี</span>MY MONEY</h1><button class="eye" id="eye" aria-label="ซ่อนยอดเงิน" aria-pressed="false"></button><button class="gear" id="gear" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
    <div class="mon">
     <button id="prev" aria-label="เดือนก่อน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span id="mlabel">เดือนนี้</span>
@@ -397,6 +417,21 @@ section{padding-bottom:calc(130px + var(--safe))}
    <button type="submit" class="save">บันทึก</button>
   </div>
  </form>
+</div>
+
+<div id="modal3">
+ <div class="scrim" data-close3></div>
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh3t">
+  <div class="grab"></div>
+  <div class="sh"><h3 id="sh3t">ตั้งค่าหน้าตา</h3><button type="button" class="x" data-close3 aria-label="ปิด">×</button></div>
+  <label class="l">ธีมสี</label>
+  <div class="swatches" id="swatches"></div>
+  <label class="l">โหมด</label>
+  <div class="seg" role="group" aria-label="โหมด" id="modes"><button data-m="auto">ตามมือถือ</button><button data-m="light">สว่าง</button><button data-m="dark">มืด</button></div>
+  <label class="l">อื่น ๆ</label>
+  <div class="tools" style="margin-top:0"><button id="setbudget">ตั้งงบต่อวัน</button></div>
+  <p class="note">ปัดรายการไปทางซ้ายเพื่อลบได้เร็ว ๆ และกด “เลิกทำ” ได้ถ้าลบผิด</p>
+ </div>
 </div>
 
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" hidden>เลิกทำ</button></div>
@@ -559,6 +594,12 @@ const now=new Date();let Y=now.getFullYear(),M=now.getMonth(),view='list',stype=
 const inMonth=it=>it.d.slice(0,7)===mkey(Y,M);
 const sum=(arr,t)=>arr.reduce((s,i)=>i.t===t?s+i.a:s,0);
 
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countTo(el,v,fmt){const from=el._v;el._v=v;
+ if(RM||from===undefined||from===v||hideAmt&&fmt===mnow){el.textContent=fmt(v);return}
+ const t0=performance.now(),D=550;cancelAnimationFrame(el._raf);
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=fmt(k<1?Math.round(from+(v-from)*e):v);if(k<1)el._raf=requestAnimationFrame(step)};
+ el._raf=requestAnimationFrame(step)}
 function render(){
  const all=[...items.values()];
  const mi=all.filter(inMonth);
@@ -566,12 +607,12 @@ function render(){
  const isNow=Y===now.getFullYear()&&M===now.getMonth();
  $('mlabel').textContent=`${MF[M]} ${Y+543}`;
  $('ballabel').textContent=isNow?'คงเหลือเดือนนี้':`คงเหลือ ${MF[M]}`;
- $('bal').textContent=money(b);$('bal').style.color=b<0?'var(--out)':'';
+ countTo($('bal'),b,money);$('bal').style.color=b<0?'var(--out)':'';
  $('tin').textContent=money(ti);$('tout').textContent=money(to);
  const bl=balances(),tm=Object.values(bl).reduce((s,v)=>s+v,0),dl=debtLeft(),td=Object.values(dl).reduce((s,v)=>s+v.left,0);
- $('hmoney').textContent=mnow(tm);
+ countTo($('hmoney'),tm,mnow);
  {const td0=today(),ti=[...items.values()].filter(i=>i.d===td0&&i.c!=='debt');const o=sum(ti,'out'),n=ti.filter(i=>i.t==='out').length;
-  $('tspent').textContent=money(o);$('tcount').textContent=n?n+' รายการ':'ยังไม่มีรายจ่าย';
+  countTo($('tspent'),o,money);$('tcount').textContent=n?n+' รายการ':'ยังไม่มีรายจ่าย';
   const B=setup.budget||0;$('tbarw').hidden=!B;$('tleft').className='tl2';
   if(B){const left=B-o;$('tleft').textContent=left>=0?'เหลือใช้ได้ '+money(left):'เกินงบ '+money(-left);if(left<0)$('tleft').className='tl2 over';
    $('tbar').style.width=Math.min(100,o/B*100)+'%';$('tbarw').classList.toggle('over',left<0);$('tcount').textContent='งบวันละ '+money(B)+(n?' · '+n+' รายการ':'')}
@@ -589,7 +630,7 @@ function renderList(mi){
  const g={};for(const i of r)(g[i.d]??=[]).push(i);
  $('list').innerHTML=Object.keys(g).map(d=>{const a=g[d],net=sum(a,'in')-sum(a,'out');
   return `<div class="day"><div class="dh"><span>${esc(dayLabel(d))}</span><span class="num">${net>0?'+':''}${money(net)}</span></div>`+
-  a.map(i=>{const c=cat(i.t,i.c);return `<button class="row" data-id="${esc(i.id)}">${icon(c)}<span class="rt"><b>${esc(c.n)}</b><small>${esc(sub(i))}</small></span><span class="amt num ${i.t}">${i.t==='in'?'+':i.t==='out'?'-':''}${money(i.a)}</span></button>`}).join('')+'</div>'}).join('');
+  a.map(i=>{const c=cat(i.t,i.c);return `<div class="sw" data-id="${esc(i.id)}"><span class="swdel">ลบ</span><button class="row" data-id="${esc(i.id)}">${icon(c)}<span class="rt"><b>${esc(c.n)}</b><small>${esc(sub(i))}</small></span><span class="amt num ${i.t}">${i.t==='in'?'+':i.t==='out'?'-':''}${money(i.a)}</span></button></div>`}).join('')+'</div>'}).join('');
 }
 function stat(l,v,cls=''){return `<div class="stat"><small>${l}</small><b class="num" ${cls?`style="color:var(--${cls})"`:''}>${v}</b></div>`}
 function renderSum(all,mi,ti,to){
@@ -641,6 +682,23 @@ liveAmt($('amt'));liveAmt($('e-amt'));
 {const h=new Date().getHours();$('hello').textContent=h<5?'สวัสดีตอนดึก':h<12?'สวัสดีตอนเช้า':h<17?'สวัสดีตอนบ่าย':h<20?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ'}
 $('quick').innerHTML=[20,50,100,500,1000].map(v=>`<button type="button" data-q="${v}">+${nf.format(v)}</button>`).join('');
 $('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const cur=parseAmt($('amt').value)||0;$('amt').value=fmtAmt(cur+Number(b.dataset.q));$('err').textContent='';debtHint()};
+
+/* themes */
+const THEMES=[{id:'blue',n:'น้ำเงิน',a:'#3b63ff',b:'#0a1f86'},{id:'pink',n:'ชมพู',a:'#ff5c8d',b:'#7a1240'},{id:'mint',n:'มิ้นต์',a:'#19c39a',b:'#064e3b'},{id:'night',n:'ดำทอง',a:'#3a4155',b:'#07080c'}];
+let theme=ls.get('iet.theme',{c:'blue',m:'auto'});
+const META=document.querySelector('meta[name=theme-color]');
+function applyTheme(){const r=document.documentElement;
+ if(theme.c==='blue')delete r.dataset.c;else r.dataset.c=theme.c;
+ if(theme.m==='auto'){if(r.dataset.theme&&r.dataset.myt)delete r.dataset.theme;delete r.dataset.myt}else{r.dataset.theme=theme.m;r.dataset.myt='1'}
+ if(META)META.content=(THEMES.find(t=>t.id===theme.c)||THEMES[0]).b;
+ $('swatches').innerHTML=THEMES.map(t=>`<button data-t="${t.id}" style="--a:${t.a};--b:${t.b}" aria-pressed="${t.id===theme.c}"><i></i>${t.n}</button>`).join('');
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===theme.m)}
+$('swatches').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;theme.c=b.dataset.t;ls.set('iet.theme',theme);applyTheme()};
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;theme.m=b.dataset.m;ls.set('iet.theme',theme);applyTheme()};
+$('gear').onclick=()=>$('modal3').classList.add('open');
+for(const x of document.querySelectorAll('[data-close3]'))x.onclick=()=>$('modal3').classList.remove('open');
+$('setbudget').onclick=()=>{$('modal3').classList.remove('open');openEdit('budget')};
+applyTheme();
 
 /* hide amounts */
 const EYE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -704,8 +762,21 @@ function openSheet(it,pre={}){ed=it||null;$('err').textContent='';slipRef=it&&it
 function closeSheet(){$('modal').classList.remove('open')}
 $('add').onclick=()=>openSheet();
 for(const x of document.querySelectorAll('[data-close]'))x.onclick=closeSheet;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeEdit()}});
-$('list').onclick=e=>{const r=e.target.closest('.row');if(r)openSheet(items.get(r.dataset.id))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeEdit();$('modal3').classList.remove('open')}});
+let swiped=false;
+$('list').onclick=e=>{if(swiped){swiped=false;return}const r=e.target.closest('.row');if(r)openSheet(items.get(r.dataset.id))};
+{let sx=0,sy=0,w=null,dx=0,mode='';
+ $('list').addEventListener('pointerdown',e=>{const s=e.target.closest('.sw');if(!s||e.button>0)return;w=s;sx=e.clientX;sy=e.clientY;dx=0;mode=''});
+ $('list').addEventListener('pointermove',e=>{if(!w)return;const x=e.clientX-sx,y=e.clientY-sy;
+  if(!mode){if(Math.abs(x)<8&&Math.abs(y)<8)return;mode=Math.abs(x)>Math.abs(y)&&x<0?'h':'v';if(mode==='h'){w.classList.add('drag');try{w.setPointerCapture(e.pointerId)}catch(_){}}}
+  if(mode!=='h')return;dx=Math.min(0,x);w.querySelector('.row').style.transform=`translateX(${dx}px)`});
+ const end=()=>{if(!w)return;const s=w;w=null;s.classList.remove('drag');if(mode!=='h')return;swiped=true;setTimeout(()=>swiped=false,350);
+  const row=s.querySelector('.row');
+  if(dx<-Math.min(110,s.clientWidth*.3)){s.style.maxHeight=s.offsetHeight+'px';requestAnimationFrame(()=>s.classList.add('gone'));
+   const it=items.get(s.dataset.id);if(!it)return;const old={...it};delete old._p;
+   setTimeout(()=>{remove(old.id);toast('ลบรายการแล้ว',()=>save(old))},380)}
+  else row.style.transform=''};
+ $('list').addEventListener('pointerup',end);$('list').addEventListener('pointercancel',end);}
 $('sheet').onsubmit=e=>{e.preventDefault();
  const a=parseAmt($('amt').value);
  if(!(a>0)){$('err').textContent='ใส่จำนวนเงินให้ถูกต้อง';$('amt').focus();return}
