@@ -254,6 +254,14 @@ section{padding-bottom:calc(130px + var(--safe))}
 .cats.icgrid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));max-height:240px;overflow:auto;padding:4px}
 .cats.icgrid button{padding:6px 2px}
 #mycats small{font-size:11px;color:var(--mute);font-weight:400}
+.banner{display:flex;gap:12px;align-items:flex-start;margin:4px 0 12px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--blue) 9%,var(--card));border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);font-size:13.5px;line-height:1.45}
+.banner .bi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff}
+.banner .bi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.banner b{display:block;font-size:14.5px}
+.banner>div{flex:1;min-width:0}
+.banner .ba{display:flex;gap:8px;margin-top:8px;align-items:center}
+.banner .ba button{flex:none;white-space:nowrap;border:0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;background:var(--blue);color:#fff}
+.banner .ba button.ghost{background:transparent;color:var(--mute);padding-inline:6px}
 .cols{display:flex;flex-wrap:wrap;gap:10px}
 .cols button{width:34px;height:34px;border-radius:50%;border:0;background:var(--c);box-shadow:0 4px 10px -4px var(--c)}
 .cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
@@ -308,6 +316,7 @@ section{padding-bottom:calc(130px + var(--safe))}
  <button class="wealth" id="wealth"><span><span class="ic" id="wic1"></span><span><small>มีเงินตอนนี้</small><b class="num" id="hmoney">฿0</b></span></span><span><span class="ic" id="wic2"></span><span><small>หนี้คงเหลือ</small><b class="num" id="hdebt" style="color:var(--out)">฿0</b></span></span></button>
 
  <section id="v-list">
+  <div class="banner" id="banner" hidden></div>
   <div class="search">
    <input id="q" type="search" placeholder="ค้นหารายการ" aria-label="ค้นหา">
    <button class="sq" id="slipquick" hidden aria-label="เพิ่มจากสลิป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>สลิป</button>
@@ -637,7 +646,7 @@ function debtLeft(){const r={};for(const d of setup.debts)r[d.id]={paid:0,o:d.o}
 const debtName=id=>(setup.debts.find(d=>d.id===id)||{n:'หนี้ที่ลบไปแล้ว'}).n;
 
 /* state */
-const now=new Date();let Y=now.getFullYear(),M=now.getMonth(),view='list',stype='out';
+let now=new Date();let Y=now.getFullYear(),M=now.getMonth(),view='list',stype='out';
 const inMonth=it=>it.d.slice(0,7)===mkey(Y,M);
 const sum=(arr,t)=>arr.reduce((s,i)=>i.t===t?s+i.a:s,0);
 
@@ -726,7 +735,8 @@ function renderAcc(bl,tm,dl,td){
 
 liveAmt($('amt'));liveAmt($('e-amt'));
 /* greeting & quick amounts */
-{const h=new Date().getHours();$('hello').textContent=h<5?'สวัสดีตอนดึก':h<12?'สวัสดีตอนเช้า':h<17?'สวัสดีตอนบ่าย':h<20?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ'}
+function greet(){const h=new Date().getHours();$('hello').textContent=h<5?'สวัสดีตอนดึก':h<12?'สวัสดีตอนเช้า':h<17?'สวัสดีตอนบ่าย':h<20?'สวัสดีตอนเย็น':'สวัสดีตอนค่ำ'}
+greet();
 $('quick').innerHTML=[20,50,100,500,1000].map(v=>`<button type="button" data-q="${v}">+${nf.format(v)}</button>`).join('');
 $('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const cur=parseAmt($('amt').value)||0;$('amt').value=fmtAmt(cur+Number(b.dataset.q));$('err').textContent='';debtHint()};
 
@@ -745,7 +755,7 @@ const FS={
 const CNY={2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03',2031:'01-23',2032:'02-11'};
 const LOY={2026:'11-24',2027:'11-13',2028:'11-02',2029:'11-21',2030:'11-10',2031:'10-30',2032:'11-17'};
 const FEST=[
- {id:'father',n:'วันพ่อ',a:'#ffcf33',b:'#8a5a00',g:'#ffe680',dc:'#fff3b0',ic:'crown',deco:['flower','flower','star'],on:(y,md)=>md>='12-03'&&md<='12-05'},
+ {id:'father',n:'วันพ่อ',a:'#a86f00',b:'#3d2600',g:'#ffd23f',dc:'#fff3b0',ic:'crown',deco:['flower','flower','star'],on:(y,md)=>md>='12-03'&&md<='12-05'},
  {id:'xmas',n:'คริสต์มาสและปีใหม่',a:'#1f7a55',b:'#0b2b22',g:'#33a874',dc:'#ffe9a8',ic:'star',deco:['snow','star','snow','star','snow','star'],on:(y,md)=>md>='12-01'||md<='01-05'},
  {id:'cny',n:'ตรุษจีน',a:'#d7262e',b:'#6b0010',g:'#ffb300',dc:'#ffd54f',ic:'lantern',deco:['lantern','lantern','star','lantern'],on:(y,md)=>near(y,CNY,-4,6)},
  {id:'love',n:'วาเลนไทน์',a:'#ff4f86',b:'#8a1240',g:'#ff9ec0',dc:'#fff',ic:'heart',deco:['heart','heart','heart','star'],on:(y,md)=>md>='02-10'&&md<='02-15'},
@@ -783,6 +793,13 @@ $('gear').onclick=()=>{drawMyCats();$('modal3').classList.add('open')};
 for(const x of document.querySelectorAll('[data-close3]'))x.onclick=()=>$('modal3').classList.remove('open');
 $('setbudget').onclick=()=>{$('modal3').classList.remove('open');openEdit('budget')};
 applyTheme();
+/* keep "today" fresh when the app stays open past midnight or comes back from background */
+{let lastDay=today(),lastH=new Date().getHours();
+ const tick=()=>{const d=today(),h=new Date().getHours();if(d===lastDay&&h===lastH)return;
+  const wasNow=Y===now.getFullYear()&&M===now.getMonth();now=new Date();
+  if(wasNow){Y=now.getFullYear();M=now.getMonth()}
+  lastH=h;greet();applyTheme();if(d!==lastDay){lastDay=d;render();showBanner()}};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',tick);setInterval(tick,60000)}
 
 /* hide amounts */
 const EYE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -997,7 +1014,7 @@ async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);toast(o
 $('copycsv').onclick=()=>{const r=[...items.values()].sort((a,b)=>a.d.localeCompare(b.d));
  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const T={in:'รายรับ',out:'รายจ่าย',tr:'โอน'};
  copy(['วันที่,ประเภท,หมวดหมู่,จำนวนเงิน,บัญชี,โอนไปที่,หนี้,หมายเหตุ',...r.map(i=>[i.d,T[i.t],q(cat(i.t,i.c).n),i.a,q(accName(wOf(i))),q(i.w2?accName(i.w2):''),q(i.dt?debtName(i.dt):''),q(i.n)].join(','))].join('\n'),'คัดลอก CSV แล้ว นำไปวางใน Excel หรือ Google Sheets ได้')};
-$('copyjson').onclick=()=>copy(JSON.stringify({items:[...items.values()].map(i=>({id:i.id,...body(i)})),setup}),'คัดลอกข้อมูลสำรองแล้ว');
+$('copyjson').onclick=()=>(ls.set('iet.lastbk',Date.now()),copy)(JSON.stringify({items:[...items.values()].map(i=>({id:i.id,...body(i)})),setup}),'คัดลอกข้อมูลสำรองแล้ว');
 $('showimp').onclick=()=>{$('imp').hidden=!$('imp').hidden;$('impt').value=''};
 $('doimp').onclick=async()=>{let d;try{d=JSON.parse($('impt').value)}catch(e){toast('ข้อมูลไม่ถูกต้อง');return}
  const arr=Array.isArray(d)?d:d&&Array.isArray(d.items)?d.items:null;if(!arr){toast('ข้อมูลไม่ถูกต้อง');return}
@@ -1011,10 +1028,27 @@ if(!window.claude){
  $('dljson').hidden=false;$('upjson').hidden=false;
  $('syncnote').textContent='ข้อมูลเก็บไว้ในมือถือเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย กด “ดาวน์โหลดไฟล์สำรอง” เก็บไว้เป็นระยะ';
  $('dljson').onclick=()=>{try{const b=new Blob([JSON.stringify({items:[...items.values()].map(i=>({id:i.id,...body(i)})),setup})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='money-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('ดาวน์โหลดไฟล์สำรองแล้ว')}catch(e){toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน')}};
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='money-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);ls.set('iet.lastbk',Date.now());toast('ดาวน์โหลดไฟล์สำรองแล้ว')}catch(e){toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน')}};
  $('upjson').onclick=()=>$('impf').click();
  $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f)return;$('impt').value=await f.text();$('doimp').click()};
 }
+/* reminders: backup every 30 days, and Safari vs home-screen storage on iPhone */
+function showBanner(){const bn=$('banner');bn.hidden=true;if(window.claude)return;
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const card=(ic,t,b,btns)=>{bn.innerHTML=`<span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg></span><div><b>${t}</b>${b}<div class="ba">${btns}</div></div>`;bn.hidden=false};
+ if(ios&&!inApp&&!ls.get('iet.safarinote',false)){
+  card('M12 3v12M7 8l5-5 5 5M5 13v7h14v-7','กำลังเปิดใน Safari','ข้อมูลที่บันทึกตรงนี้แยกจากแอปบนหน้าจอโฮม แนะนำให้กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” และบันทึกจากไอคอนแอปเท่านั้น','<button data-b="ios">เข้าใจแล้ว</button>');return}
+ const N=Date.now(),since=ls.get('iet.since',0)||(x=>(ls.set('iet.since',x),x))(Math.min(N,...[...items.values()].map(i=>i.ts||N))),bk=ls.get('iet.lastbk',0),snooze=ls.get('iet.bksnooze',0);
+ if(!items.size||N<snooze)return;const ref=bk||since,days=Math.floor((N-ref)/864e5);
+ if(days<30)return;
+ card('M12 3v12M7 10l5 5 5-5M5 19h14','ถึงเวลาสำรองข้อมูล',(bk?`สำรองครั้งล่าสุดเมื่อ ${days} วันก่อน`:'ยังไม่เคยสำรองข้อมูลเลย')+' ข้อมูลอยู่ในมือถือเครื่องนี้เท่านั้น ถ้าเครื่องหายหรือล้างเบราว์เซอร์ ข้อมูลจะหายไปด้วย','<button data-b="bk">สำรองเลย</button><button class="ghost" data-b="later">ไว้ทีหลัง</button>')}
+$('banner').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
+ if(k==='ios')ls.set('iet.safarinote',true);
+ if(k==='later')ls.set('iet.bksnooze',Date.now()+7*864e5);
+ if(k==='bk')$('dljson').click();
+ showBanner()};
+showBanner();
 try{const v=sessionStorage.getItem('iet.view');if(VIEWS.includes(v))view=v}catch(e){}
 setView(view);
 }
