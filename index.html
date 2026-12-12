@@ -419,7 +419,8 @@ cash:'M2.5 6.5h19v11h-19zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 10v.01M1
 bank:'M3 9.5L12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18',
 card:'M3 5.5h18v13H3zM3 9.5h18M6.5 15h4',
 debt:'M5 3h10l4 4v14H5zM14.5 3v4.5H19M8.5 12h7M8.5 16h4.5',
-swap:'M4 8h15l-3.5-3.5M20 16H5l3.5 3.5'
+swap:'M4 8h15l-3.5-3.5M20 16H5l3.5 3.5',
+user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0'
 };
 const D={food:'M17 3c-2 0-3.5 2-3.5 5.5S15 13 17 13z',coffee:'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z',car:'M5.5 16l1.8-5.5h9.4l1.8 5.5z',bag:'M5.5 8h13l-1.2 13H6.7z',
 home:'M5.5 9.5L12 4.5l6.5 5V20h-13z',bolt:'M13 2L4.5 13.5H11L10 22l8.5-11.5H12z',phone:'M7 2.5h10v19H7z',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',
@@ -427,7 +428,7 @@ game:'M7 8.5h10a4.5 4.5 0 0 1 0 9c-1.6 0-2.6-1-3.2-2.2h-3.6C9.6 16.5 8.6 17.5 7 
 paw:'M12 13c-3 0-5.5 3-5.5 5 0 1.5 1.2 2.5 2.6 2.5 1.2 0 1.8-.6 2.9-.6s1.7.6 2.9.6c1.4 0 2.6-1 2.6-2.5 0-2-2.5-5-5.5-5z',dots:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
 wallet:'M3 7.5h16.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 18.5z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
 tag:'M3 12.5V4h8.5L21 13.5 13.5 21z',trend:'M3 17l6-6 4 4 8-8V20H3z',brief:'M3.5 8h17v12h-17z',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',cash:'M2.5 6.5h19v11h-19z',
-bank:'M3 9.5L12 4l9 5.5z',card:'M3 5.5h18v4H3z',debt:'M5 3h10l4 4v14H5z',swap:'M4 8h15l-3.5-3.5zM20 16H5l3.5 3.5z'};
+bank:'M3 9.5L12 4l9 5.5z',card:'M3 5.5h18v4H3z',debt:'M5 3h10l4 4v14H5z',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0z',swap:'M4 8h15l-3.5-3.5zM20 16H5l3.5 3.5z'};
 const CATS={
 out:[
  {id:'food',n:'อาหาร',i:'food',c:'#ff7a1a'},
@@ -454,6 +455,8 @@ in:[
  {id:'gotgift',n:'ได้รับเงิน',i:'gift',c:'#d6338a'},
  {id:'iother',n:'อื่น ๆ',i:'coin',c:'#7a8394'}
 ]};
+const DKINDS=[{id:'credit',n:'บัตรเครดิต',i:'card',c:'#e5384b'},{id:'loan',n:'สินเชื่อธนาคาร',i:'bank',c:'#1537d1'},{id:'house',n:'ผ่อนบ้าน',i:'home',c:'#7b5cff'},{id:'car',n:'ผ่อนรถ',i:'car',c:'#1e88ff'},{id:'install',n:'ผ่อนสินค้า/มือถือ',i:'phone',c:'#00a99d'},{id:'person',n:'ยืมคนรู้จัก',i:'user',c:'#ff7a1a'},{id:'edu',n:'กยศ./การศึกษา',i:'book',c:'#3f6bff'},{id:'other',n:'อื่น ๆ',i:'debt',c:'#7a8394'}];
+const dkind=k=>DKINDS.find(x=>x.id===k)||DKINDS[7];
 const KINDS=[{id:'cash',n:'เงินสด',i:'cash',c:'#0e9f5a'},{id:'bank',n:'แอปธนาคาร',i:'bank',c:'#1537d1'},{id:'ewallet',n:'e-Wallet',i:'phone',c:'#ff3d8b'},{id:'other',n:'อื่น ๆ',i:'card',c:'#7a8394'}];
 const kind=k=>KINDS.find(x=>x.id===k)||KINDS[3];
 const TRC={n:'โอนเงิน',i:'swap',c:'#667085'},DEBTC={i:'debt',c:'#e5384b'};
@@ -484,7 +487,7 @@ let items=new Map(),dels=[];
 const ls={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cleanSetup=o=>{o=o||{};const s=x=>String(x??'').slice(0,80);const n=x=>Number.isFinite(Number(x))?Math.round(Number(x)*100)/100:0;
  return{acc:(Array.isArray(o.acc)?o.acc:[]).filter(a=>a&&a.id).slice(0,50).map(a=>({id:s(a.id),n:s(a.n)||'บัญชี',k:s(a.k),o:n(a.o)})),
-  debts:(Array.isArray(o.debts)?o.debts:[]).filter(a=>a&&a.id).slice(0,100).map(a=>({id:s(a.id),n:s(a.n)||'หนี้',o:Math.max(0,n(a.o)),note:s(a.note),ts:Number(a.ts)||0}))}};
+  debts:(Array.isArray(o.debts)?o.debts:[]).filter(a=>a&&a.id).slice(0,100).map(a=>({id:s(a.id),n:s(a.n)||'หนี้',o:Math.max(0,n(a.o)),note:s(a.note),k:s(a.k),ts:Number(a.ts)||0}))}};
 const clean=o=>{const a=Number(o.a);if(!(a>0)||!/^\d{4}-\d\d-\d\d$/.test(o.d)||!['in','out','tr'].includes(o.t))return null;
  const r={t:o.t,a:Math.round(a*100)/100,c:String(o.c||''),d:o.d,n:String(o.n||'').slice(0,80),ts:Number(o.ts)||0,w:String(o.w||'')};
  if(o.t==='tr'){r.w2=String(o.w2||'');if(!r.w2)return null}
@@ -607,7 +610,7 @@ function renderAcc(bl,tm,dl,td){
   return `<button class="card" data-acc="${esc(a.id)}">${icon(k)}<span class="cb"><span class="cl"><span>${esc(a.n)}</span><span class="num" ${v<0?'style="color:var(--out)"':''}>${mnow(v)}</span></span><span class="bar"><i style="width:${Math.max(0,v)/pos*100}%;background:${k.c}"></i></span><span class="cm">${esc(k.n)}${tm>0&&v>0?' · '+(v/tm*100).toFixed(0)+'% ของเงินทั้งหมด':''}</span></span></button>`}).join('');
  const ds=[...setup.debts].sort((a,b)=>(dl[a.id].left<=0)-(dl[b.id].left<=0)||b.ts-a.ts);
  $('debts').innerHTML=ds.length?ds.map(d=>{const r=dl[d.id],p=r.o?Math.min(100,r.paid/r.o*100):100;
-  return `<div class="debt${r.left>0?'':' paid'}"><button class="top2" data-debt="${esc(d.id)}">${icon(DEBTC)}<span class="cb"><span class="cl"><span>${esc(d.n)}</span><span class="num" style="color:${r.left>0?'var(--out)':'var(--in)'}">${money(r.left)}</span></span><span class="cm">${esc(d.note?d.note+' · ':'')}ยอดหนี้ทั้งหมด ${money(r.o)}</span></span></button>
+  return `<div class="debt${r.left>0?'':' paid'}"><button class="top2" data-debt="${esc(d.id)}">${icon(dkind(d.k))}<span class="cb"><span class="cl"><span>${esc(d.n)}</span><span class="num" style="color:${r.left>0?'var(--out)':'var(--in)'}">${money(r.left)}</span></span><span class="cm">${esc(dkind(d.k).n+' · '+(d.note?d.note+' · ':''))}ยอดหนี้ทั้งหมด ${money(r.o)}</span></span></button>
   <div class="bar"><i style="width:${p}%;background:var(--in)"></i></div>
   <div class="foot"><span class="cm num">จ่ายแล้ว ${money(r.paid)} (${p.toFixed(0)}%)</span>${r.left>0?`<button class="pay" data-pay="${esc(d.id)}">จ่ายหนี้</button>`:'<span class="done">ปิดหนี้แล้ว</span>'}</div></div>`}).join('')
   :'<div class="empty">'+icon(DEBTC)+'<div>ยังไม่มีรายการหนี้<br>กด “เพิ่มหนี้” เพื่อเริ่มติดตาม</div></div>';
@@ -698,17 +701,17 @@ $('del').onclick=()=>{if(!ed)return;const old={...ed};delete old._p;remove(ed.id
 
 /* account & debt sheet */
 let em=null,eid=null,ek='cash';
-function drawKinds(){$('e-kind').innerHTML=KINDS.map(k=>`<button type="button" data-k="${k.id}" style="--c:${k.c}" aria-pressed="${k.id===ek}">${icon(k)}<span>${esc(k.n)}</span></button>`).join('')}
+function drawKinds(){$('e-kind').innerHTML=(em==='debt'?DKINDS:KINDS).map(k=>`<button type="button" data-k="${k.id}" style="--c:${k.c}" aria-pressed="${k.id===ek}">${icon(k)}<span>${esc(k.n)}</span></button>`).join('')}
 $('e-kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;ek=b.dataset.k;drawKinds()};
 function openEdit(mode,id){em=mode;eid=id||null;$('e-err').textContent='';
  const acc=mode==='acc',x=id?(acc?accs():setup.debts).find(o=>o.id===id):null;
  $('sh2t').textContent=(x?'แก้ไข':'เพิ่ม')+(acc?'บัญชี':'หนี้');
- $('e-kindbox').hidden=!acc;$('e-notebox').hidden=acc;
+ $('e-kindbox').hidden=false;$('e-notebox').hidden=acc;
  $('e-name').placeholder=acc?'เช่น เงินสดในกระเป๋า, กสิกร, SCB':'เช่น ผ่อนมือถือ, ยืมพี่ชาย, บัตรเครดิต';
  $('e-amtl').textContent=acc?'ยอดเงินตั้งต้น (ก่อนเริ่มบันทึก)':'ยอดหนี้ทั้งหมด';
  $('e-hint').textContent=acc?'ใส่ยอดเงินที่มีอยู่ตอนเริ่มบันทึก รายรับ รายจ่าย และการโอนที่บันทึกจะบวกลบจากยอดนี้ให้เอง':'ยอดนี้จะลดลงเมื่อบันทึกรายจ่ายหมวด “ชำระหนี้” ที่เลือกหนี้รายการนี้';
  $('e-name').value=x?x.n:'';$('e-amt').value=x?String(x.o):'';$('e-note').value=x&&x.note||'';
- ek=x&&acc?x.k:'cash';drawKinds();$('e-del').hidden=!x;
+ ek=acc?(x?x.k:'cash'):(x&&x.k?x.k:'credit');drawKinds();$('e-del').hidden=!x;
  $('modal2').classList.add('open');setTimeout(()=>$('e-name').focus(),150)}
 function closeEdit(){$('modal2').classList.remove('open')}
 for(const x of document.querySelectorAll('[data-close2]'))x.onclick=closeEdit;
@@ -724,7 +727,7 @@ $('sheet2').onsubmit=e=>{e.preventDefault();
  if(em==='acc'){const list=accs().map(o=>({...o}));const x=list.find(o=>o.id===eid);
   if(x)Object.assign(x,{n,k:ek,o:a});else list.push({id:uid(),n,k:ek,o:a});setup={...setup,acc:list}}
  else{const list=setup.debts.map(o=>({...o}));const x=list.find(o=>o.id===eid);const note=$('e-note').value.trim();
-  if(x)Object.assign(x,{n,o:a,note});else list.push({id:uid(),n,o:a,note,ts:Date.now()});setup={...setup,debts:list}}
+  if(x)Object.assign(x,{n,o:a,note,k:ek});else list.push({id:uid(),n,o:a,note,k:ek,ts:Date.now()});setup={...setup,debts:list}}
  saveSetup();closeEdit();toast('บันทึกแล้ว')};
 $('e-del').onclick=()=>{
  if(em==='acc'){if(accs().length<2){$('e-err').textContent='ต้องมีอย่างน้อย 1 บัญชี';return}
