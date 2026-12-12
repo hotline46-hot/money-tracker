@@ -181,11 +181,19 @@ textarea.f{height:120px;padding:10px;font-size:13px;font-family:monospace}
 .sq{height:46px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:light-dark(var(--blue),#8fa6ff);display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap}
 .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 /* today spend */
-.today{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#ffd60a;color:#1a1300;border-radius:999px;padding:5px 14px 5px 5px;font-size:14px;max-width:100%;flex-wrap:wrap;box-shadow:0 6px 16px -8px #ffd60aaa}
-.today b{font-size:17px;font-weight:600}
-.today small{font-size:12.5px;opacity:.7}
-.tdot{width:28px;height:28px;border-radius:50%;background:#1a1300;color:#ffd60a;display:grid;place-items:center}
-.tdot svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.today-old{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#ffd60a;color:#1a1300;border-radius:999px;padding:5px 14px 5px 5px;font-size:14px;max-width:100%;flex-wrap:wrap;box-shadow:0 6px 16px -8px #ffd60aaa}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;margin-top:14px;background:linear-gradient(150deg,#ffe45c,#ffc800);color:#1a1300;border:0;border-radius:22px;padding:14px 16px;text-align:start;box-shadow:0 12px 26px -12px #ffb800cc}
+.today .tt small{display:block;font-size:13.5px;font-weight:500;opacity:.75;line-height:1.2}
+.today .tt b{display:block;font-size:clamp(30px,9vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.today .tr{text-align:end;font-size:13px;line-height:1.35}
+.today .tr span{display:block}
+.today .tr .tl2{font-weight:600;font-size:14px}
+.today .tr .over{color:#b4001b}
+.tbar{grid-column:1/-1;height:8px;border-radius:4px;background:#1a130022;overflow:hidden;margin-top:6px}
+.tbar i{display:block;height:100%;border-radius:4px;background:#1a1300;transition:width .3s}
+.tbar.over i{background:#d11a2a}
+.tdot{width:46px;height:46px;border-radius:15px;background:#1a1300;color:#ffd60a;display:grid;place-items:center}
+.tdot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 /* ---- v6: modern pass ---- */
 .ic{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 58%,color-mix(in srgb,var(--c) 82%,#000) 100%);color:#fff;border-radius:15px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 75%,transparent),inset 0 1px 0 #ffffff55}
 .ic svg{stroke-width:2;filter:drop-shadow(0 1px 1px #0000002e)}
@@ -251,7 +259,7 @@ section{padding-bottom:calc(130px + var(--safe))}
    </div>
   </div>
   <div class="bal"><small id="ballabel">คงเหลือเดือนนี้</small><b class="num" id="bal">฿0</b></div>
-  <div class="today"><span class="tdot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span><span>วันนี้ใช้ไป</span><b class="num" id="tspent">฿0</b><small id="tcount"></small></div>
+  <button class="today" id="todaycard" aria-label="วันนี้ใช้ไป แตะเพื่อตั้งงบต่อวัน"><span class="tdot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span><span class="tt"><small>วันนี้ใช้ไป</small><b class="num" id="tspent">฿0</b></span><span class="tr"><span class="tl2" id="tleft"></span><span id="tcount"></span></span><span class="tbar" id="tbarw" hidden><i id="tbar"></i></span></button>
   <div class="io">
    <div class="i"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span><small>รายรับ</small><strong class="num" id="tin">฿0</strong></span></div>
    <div class="o"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span><small>รายจ่าย</small><strong class="num" id="tout">฿0</strong></span></div>
@@ -376,8 +384,8 @@ section{padding-bottom:calc(130px + var(--safe))}
  <form class="sheet" id="sheet2" role="dialog" aria-modal="true" aria-labelledby="sh2t" novalidate>
   <div class="grab"></div>
   <div class="sh"><h3 id="sh2t">เพิ่มบัญชี</h3><button type="button" class="x" data-close2 aria-label="ปิด">×</button></div>
-  <label class="l" for="e-name">ชื่อ</label>
-  <input class="f" id="e-name" maxlength="40" autocomplete="off">
+  <div id="e-namebox"><label class="l" for="e-name">ชื่อ</label>
+  <input class="f" id="e-name" maxlength="40" autocomplete="off"></div>
   <div id="e-kindbox"><label class="l">ประเภท</label><div class="cats" id="e-kind"></div></div>
   <label class="l" for="e-amt" id="e-amtl">ยอดเงินตอนนี้</label>
   <div class="amtin"><span class="num">฿</span><input id="e-amt" class="num" inputmode="decimal" placeholder="0" autocomplete="off"></div>
@@ -492,7 +500,7 @@ const LK='iet.items.v1',DK='iet.del.v1',SK='iet.setup.v1';
 let items=new Map(),dels=[];
 const ls={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cleanSetup=o=>{o=o||{};const s=x=>String(x??'').slice(0,80);const n=x=>Number.isFinite(Number(x))?Math.round(Number(x)*100)/100:0;
- return{acc:(Array.isArray(o.acc)?o.acc:[]).filter(a=>a&&a.id).slice(0,50).map(a=>({id:s(a.id),n:s(a.n)||'บัญชี',k:s(a.k),o:n(a.o)})),
+ return{budget:Math.max(0,n(o.budget)),acc:(Array.isArray(o.acc)?o.acc:[]).filter(a=>a&&a.id).slice(0,50).map(a=>({id:s(a.id),n:s(a.n)||'บัญชี',k:s(a.k),o:n(a.o)})),
   debts:(Array.isArray(o.debts)?o.debts:[]).filter(a=>a&&a.id).slice(0,100).map(a=>({id:s(a.id),n:s(a.n)||'หนี้',o:Math.max(0,n(a.o)),note:s(a.note),k:s(a.k),ts:Number(a.ts)||0}))}};
 const clean=o=>{const a=Number(o.a);if(!(a>0)||!/^\d{4}-\d\d-\d\d$/.test(o.d)||!['in','out','tr'].includes(o.t))return null;
  const r={t:o.t,a:Math.round(a*100)/100,c:String(o.c||''),d:o.d,n:String(o.n||'').slice(0,80),ts:Number(o.ts)||0,w:String(o.w||'')};
@@ -562,8 +570,12 @@ function render(){
  $('tin').textContent=money(ti);$('tout').textContent=money(to);
  const bl=balances(),tm=Object.values(bl).reduce((s,v)=>s+v,0),dl=debtLeft(),td=Object.values(dl).reduce((s,v)=>s+v.left,0);
  $('hmoney').textContent=mnow(tm);
- {const td0=today(),ti=[...items.values()].filter(i=>i.d===td0);const o=sum(ti,'out'),n=ti.filter(i=>i.t==='out').length;
-  $('tspent').textContent=money(o);$('tcount').textContent=n?n+' รายการ':'ยังไม่มีรายจ่าย'}$('hdebt').textContent=money(td);
+ {const td0=today(),ti=[...items.values()].filter(i=>i.d===td0&&i.c!=='debt');const o=sum(ti,'out'),n=ti.filter(i=>i.t==='out').length;
+  $('tspent').textContent=money(o);$('tcount').textContent=n?n+' รายการ':'ยังไม่มีรายจ่าย';
+  const B=setup.budget||0;$('tbarw').hidden=!B;$('tleft').className='tl2';
+  if(B){const left=B-o;$('tleft').textContent=left>=0?'เหลือใช้ได้ '+money(left):'เกินงบ '+money(-left);if(left<0)$('tleft').className='tl2 over';
+   $('tbar').style.width=Math.min(100,o/B*100)+'%';$('tbarw').classList.toggle('over',left<0);$('tcount').textContent='งบวันละ '+money(B)+(n?' · '+n+' รายการ':'')}
+  else $('tleft').textContent='แตะเพื่อตั้งงบต่อวัน'}$('hdebt').textContent=money(td);
  if(view==='list')renderList(mi);else if(view==='sum')renderSum(all,mi,ti,to);else renderAcc(bl,tm,dl,td);
 }
 function sub(i){const p=[];
@@ -717,6 +729,10 @@ let em=null,eid=null,ek='cash';
 function drawKinds(){$('e-kind').innerHTML=(em==='debt'?DKINDS:KINDS).map(k=>`<button type="button" data-k="${k.id}" style="--c:${k.c}" aria-pressed="${k.id===ek}">${icon(k)}<span>${esc(k.n)}</span></button>`).join('')}
 $('e-kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;ek=b.dataset.k;drawKinds()};
 function openEdit(mode,id){em=mode;eid=id||null;$('e-err').textContent='';
+ $('e-namebox').hidden=mode==='budget';
+ if(mode==='budget'){$('sh2t').textContent='งบใช้จ่ายต่อวัน';$('e-kindbox').hidden=true;$('e-notebox').hidden=true;$('e-amtl').textContent='วันหนึ่งตั้งใจใช้ไม่เกิน';
+  $('e-hint').textContent='การ์ด “วันนี้ใช้ไป” จะบอกว่าเหลือใช้ได้อีกเท่าไร และเปลี่ยนเป็นสีแดงเมื่อเกินงบ ใส่ 0 หรือกด “ลบ” เพื่อปิดงบ';
+  $('e-amt').value=setup.budget?fmtAmt(setup.budget):'';$('e-del').hidden=!setup.budget;$('modal2').classList.add('open');setTimeout(()=>$('e-amt').focus(),150);return}
  const acc=mode==='acc',x=id?(acc?accs():setup.debts).find(o=>o.id===id):null;
  $('sh2t').textContent=(x?'แก้ไข':'เพิ่ม')+(acc?'บัญชี':'หนี้');
  $('e-kindbox').hidden=false;$('e-notebox').hidden=acc;
@@ -728,12 +744,15 @@ function openEdit(mode,id){em=mode;eid=id||null;$('e-err').textContent='';
  $('modal2').classList.add('open');setTimeout(()=>$('e-name').focus(),150)}
 function closeEdit(){$('modal2').classList.remove('open')}
 for(const x of document.querySelectorAll('[data-close2]'))x.onclick=closeEdit;
+$('todaycard').onclick=()=>openEdit('budget');
 $('addacc').onclick=()=>openEdit('acc');$('adddebt').onclick=()=>openEdit('debt');
 $('dotr').onclick=()=>openSheet(null,{t:'tr'});
 $('accs').onclick=e=>{const b=e.target.closest('[data-acc]');if(b)openEdit('acc',b.dataset.acc)};
 $('debts').onclick=e=>{const p=e.target.closest('[data-pay]');if(p){openSheet(null,{t:'out',c:'debt',dt:p.dataset.pay});return}
  const b=e.target.closest('[data-debt]');if(b)openEdit('debt',b.dataset.debt)};
 $('sheet2').onsubmit=e=>{e.preventDefault();
+ if(em==='budget'){const a=parseAmt($('e-amt').value)||0;if(a<0){$('e-err').textContent='ใส่จำนวนเงินให้ถูกต้อง';return}
+  setup={...setup,budget:a};saveSetup();closeEdit();toast(a?'ตั้งงบวันละ '+money(a)+' แล้ว':'ปิดงบต่อวันแล้ว');return}
  const n=$('e-name').value.trim(),raw=$('e-amt').value.trim(),a=raw?parseAmt(raw):0;
  if(!n){$('e-err').textContent='ใส่ชื่อก่อน';$('e-name').focus();return}
  if(!Number.isFinite(a)||(em==='debt'&&!(a>0))){$('e-err').textContent='ใส่จำนวนเงินให้ถูกต้อง';return}
@@ -743,6 +762,7 @@ $('sheet2').onsubmit=e=>{e.preventDefault();
   if(x)Object.assign(x,{n,o:a,note,k:ek});else list.push({id:uid(),n,o:a,note,k:ek,ts:Date.now()});setup={...setup,debts:list}}
  saveSetup();closeEdit();toast('บันทึกแล้ว')};
 $('e-del').onclick=()=>{
+ if(em==='budget'){setup={...setup,budget:0};saveSetup();closeEdit();toast('ปิดงบต่อวันแล้ว');return}
  if(em==='acc'){if(accs().length<2){$('e-err').textContent='ต้องมีอย่างน้อย 1 บัญชี';return}
   const used=[...items.values()].some(i=>wOf(i)===eid||i.w2===eid);
   if(used){$('e-err').textContent='บัญชีนี้มีรายการอยู่ ลบไม่ได้ ย้ายหรือลบรายการเหล่านั้นก่อน';return}
@@ -809,7 +829,7 @@ $('showimp').onclick=()=>{$('imp').hidden=!$('imp').hidden;$('impt').value=''};
 $('doimp').onclick=async()=>{let d;try{d=JSON.parse($('impt').value)}catch(e){toast('ข้อมูลไม่ถูกต้อง');return}
  const arr=Array.isArray(d)?d:d&&Array.isArray(d.items)?d.items:null;if(!arr){toast('ข้อมูลไม่ถูกต้อง');return}
  if(d.setup){const s=cleanSetup(d.setup);const ha=new Set(setup.acc.map(a=>a.id)),hd=new Set(setup.debts.map(a=>a.id));
-  setup={acc:[...(setup.acc.length?setup.acc:accs()),...s.acc.filter(a=>!ha.has(a.id)&&a.id!=='cash')],debts:[...setup.debts,...s.debts.filter(a=>!hd.has(a.id))]};saveSetup()}
+  setup={budget:setup.budget||s.budget||0,acc:[...(setup.acc.length?setup.acc:accs()),...s.acc.filter(a=>!ha.has(a.id)&&a.id!=='cash')],debts:[...setup.debts,...s.debts.filter(a=>!hd.has(a.id))]};saveSetup()}
  let n=0;for(const o of arr){const c=clean(o||{});if(!c)continue;const id=/^[A-Za-z0-9_-]{1,60}$/.test(o.id)&&o.id!=='setup'?o.id:uid();if(items.has(id))continue;await save({id,...c});n++}
  toast(`นำเข้า ${n} รายการ`);$('imp').hidden=true};
 
