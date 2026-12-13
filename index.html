@@ -254,6 +254,22 @@ section{padding-bottom:calc(130px + var(--safe))}
 .cats.icgrid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));max-height:240px;overflow:auto;padding:4px}
 .cats.icgrid button{padding:6px 2px}
 #mycats small{font-size:11px;color:var(--mute);font-weight:400}
+.att{margin-top:14px}
+.attadd{width:100%;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--mute) 45%,transparent);background:none;text-align:start;color:var(--ink)}
+.attadd svg,.clip{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.attadd svg{color:var(--blue)}
+.attadd b,.attshow b{display:block;font-size:14.5px;font-weight:600}.attadd small,.attshow small{display:block;font-size:12.5px;color:var(--mute)}
+.attshow{display:flex;gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--soft)}
+.attshow>span{flex:1;min-width:0}
+.attimg{flex:none;width:56px;height:56px;border-radius:12px;overflow:hidden;border:0;padding:0;background:var(--line)}
+.attimg img{width:100%;height:100%;object-fit:cover;display:block}
+.attx{flex:none;white-space:nowrap;border:0;background:var(--card);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.attx.del{color:var(--out)}
+.clip{width:13px;height:13px;vertical-align:-2px;margin-inline-end:3px;stroke-width:2.2}
+.viewer{position:fixed;inset:0;z-index:40;background:#000e;display:grid;place-items:center;padding:16px}
+.viewer[hidden]{display:none}
+.viewer img{max-width:100%;max-height:100%;border-radius:10px}
+.viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:26px}
 .due{margin:4px 0 12px;padding:12px 12px 6px;border-radius:20px;background:var(--card);box-shadow:var(--sh);border:1.5px solid color-mix(in srgb,var(--out) 30%,transparent)}
 .due h3{margin:0 0 6px 4px;font-size:14.5px;display:flex;align-items:center;gap:6px}
 .due h3 i{width:8px;height:8px;border-radius:50%;background:var(--out);display:inline-block}
@@ -443,6 +459,10 @@ section{padding-bottom:calc(130px + var(--safe))}
    <div id="date2"></div>
    <div><label class="l" for="note">หมายเหตุ</label><input class="f" id="note" placeholder="เช่น ข้าวมันไก่" maxlength="80"></div>
   </div>
+  <div class="att" id="attbox"><input type="file" id="attf" accept="image/*" hidden>
+   <button type="button" class="attadd" id="attadd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg><span><b>แนบรูปบิล / สลิป</b><small>ถ่ายรูปหรือเลือกจากอัลบั้ม</small></span></button>
+   <div class="attshow" id="attshow" hidden><button type="button" class="attimg" id="attview" aria-label="ดูรูปเต็ม"><img id="attimg" alt="รูปบิลที่แนบ"></button><span><b>แนบรูปแล้ว</b><small id="attsz"></small></span><button type="button" class="attx" id="attchg">เปลี่ยน</button><button type="button" class="attx del" id="attdel">ลบรูป</button></div>
+  </div>
   <label class="rep" id="repbox"><input type="checkbox" id="rep"><span><b>ทำซ้ำทุกเดือน</b><small id="repd">แอปจะเตือนให้บันทึกรายการนี้ทุกเดือน</small></span></label>
   <div class="acts">
    <button type="button" class="del" id="del" hidden>ลบ</button>
@@ -489,6 +509,8 @@ section{padding-bottom:calc(130px + var(--safe))}
   <p class="note">ปัดรายการไปทางซ้ายเพื่อลบได้เร็ว ๆ และกด “เลิกทำ” ได้ถ้าลบผิด</p>
  </div>
 </div>
+
+<div class="viewer" id="viewer" hidden><img id="vimg" alt="รูปบิล"><button type="button" aria-label="ปิด">×</button></div>
 
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" hidden>เลิกทำ</button></div>
 
@@ -624,13 +646,13 @@ const cleanSetup=o=>{o=o||{};const s=x=>String(x??'').slice(0,80);const n=x=>Num
 const clean=o=>{const a=Number(o.a);if(!(a>0)||!/^\d{4}-\d\d-\d\d$/.test(o.d)||!['in','out','tr'].includes(o.t))return null;
  const r={t:o.t,a:Math.round(a*100)/100,c:String(o.c||''),d:o.d,n:String(o.n||'').slice(0,80),ts:Number(o.ts)||0,w:String(o.w||'')};
  if(o.t==='tr'){r.w2=String(o.w2||'');if(!r.w2)return null}
- if(o.dt)r.dt=String(o.dt);if(o.ref)r.ref=String(o.ref).slice(0,40);return r};
+ if(o.dt)r.dt=String(o.dt);if(o.ref)r.ref=String(o.ref).slice(0,40);if(o.img)r.img=1;return r};
 for(const it of ls.get(LK,[])){const c=it&&it.id&&clean(it);if(c)items.set(it.id,{id:it.id,...c,...(it._p?{_p:1}:{})})}
 dels=ls.get(DK,[]);
 let setup=cleanSetup(ls.get(SK,{})),setupP=!!ls.get(SK+'.p',false);rebuildCats();
 const persist=()=>{ls.set(LK,[...items.values()]);ls.set(DK,dels);ls.set(SK,setup);ls.set(SK+'.p',setupP)};
 let col=null,flushed=false;
-const body=it=>{const b={t:it.t,a:it.a,c:it.c,d:it.d,n:it.n||'',ts:it.ts,w:it.w||''};if(it.w2)b.w2=it.w2;if(it.dt)b.dt=it.dt;if(it.ref)b.ref=it.ref;return b};
+const body=it=>{const b={t:it.t,a:it.a,c:it.c,d:it.d,n:it.n||'',ts:it.ts,w:it.w||''};if(it.w2)b.w2=it.w2;if(it.dt)b.dt=it.dt;if(it.ref)b.ref=it.ref;if(it.img)b.img=1;return b};
 const quota=e=>{if(e&&e.code==='quota_exceeded')toast('พื้นที่เก็บข้อมูลเต็ม บันทึกไว้ในเครื่องนี้แทน')};
 async function remoteSet(it){if(!col)return false;try{await col.doc(it.id).set(body(it));return true}catch(e){quota(e);return false}}
 async function remoteDel(id){if(!col)return false;try{await col.doc(id).delete();return true}catch(e){return false}}
@@ -715,7 +737,7 @@ function renderList(mi){
  const g={};for(const i of r)(g[i.d]??=[]).push(i);
  $('list').innerHTML=Object.keys(g).map(d=>{const a=g[d],net=sum(a,'in')-sum(a,'out');
   return `<div class="day"><div class="dh"><span>${esc(dayLabel(d))}</span><span class="num">${net>0?'+':''}${money(net)}</span></div>`+
-  a.map(i=>{const c=cat(i.t,i.c);return `<div class="sw" data-id="${esc(i.id)}"><span class="swdel">ลบ</span><button class="row" data-id="${esc(i.id)}">${icon(c)}<span class="rt"><b>${esc(c.n)}</b><small>${esc(sub(i))}</small></span><span class="amt num ${i.t}">${i.t==='in'?'+':i.t==='out'?'-':''}${money(i.a)}</span></button></div>`}).join('')+'</div>'}).join('');
+  a.map(i=>{const c=cat(i.t,i.c);return `<div class="sw" data-id="${esc(i.id)}"><span class="swdel">ลบ</span><button class="row" data-id="${esc(i.id)}">${icon(c)}<span class="rt"><b>${esc(c.n)}</b><small>${i.img?'<svg class="clip" viewBox="0 0 24 24" aria-label="มีรูปบิล"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg>':''}${esc(sub(i))}</small></span><span class="amt num ${i.t}">${i.t==='in'?'+':i.t==='out'?'-':''}${money(i.a)}</span></button></div>`}).join('')+'</div>'}).join('');
 }
 function stat(l,v,cls=''){return `<div class="stat"><small>${l}</small><b class="num" ${cls?`style="color:var(--${cls})"`:''}>${v}</b></div>`}
 function renderSum(all,mi,ti,to){
@@ -852,8 +874,27 @@ $('q').oninput=render;$('ftype').onchange=render;
 $('s-out').onclick=()=>{stype='out';$('s-out').setAttribute('aria-pressed',true);$('s-in').setAttribute('aria-pressed',false);render()};
 $('s-in').onclick=()=>{stype='in';$('s-in').setAttribute('aria-pressed',true);$('s-out').setAttribute('aria-pressed',false);render()};
 
+/* bill photos: kept on this device in IndexedDB, compressed */
+const IMG={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{try{const r=indexedDB.open('mymoney-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))},
+ async tx(mode,fn){const db=await this.open();return new Promise((ok,no)=>{const t=db.transaction('img',mode),st=t.objectStore('img');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})},
+ get(id){return this.tx('readonly',st=>st.get(id)).catch(()=>null)},put(id,v){return this.tx('readwrite',st=>st.put(v,id))},
+ del(id){return this.tx('readwrite',st=>st.delete(id)).catch(()=>{})},keys(){return this.tx('readonly',st=>st.getAllKeys()).catch(()=>[])}};
+function shrink(file,max=1400,q=.72){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};
+ im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad image'))};im.src=u})}
+const kb=d=>Math.round(d.length*3/4/1024);
+function viewImg(src){if(!src)return;$('vimg').src=src;$('viewer').hidden=false}
+$('viewer').onclick=()=>{$('viewer').hidden=true;$('vimg').src=''};
+
 /* entry sheet */
-let ed=null,ft='out',fc='food',recFrom=null;
+let ed=null,ft='out',fc='food',recFrom=null,att=null,attTok=0;
+function showAtt(){$('attadd').hidden=!!att;$('attshow').hidden=!att;if(att){$('attimg').src=att;$('attsz').textContent=kb(att)+' KB · แตะรูปเพื่อดู'}else $('attimg').removeAttribute('src')}
+async function setAttFile(f){if(!f)return;try{att=await shrink(f);showAtt()}catch(e){toast('เปิดรูปนี้ไม่ได้ ลองรูปอื่น')}}
+$('attadd').onclick=$('attchg').onclick=()=>$('attf').click();
+$('attf').onchange=()=>{const f=$('attf').files[0];$('attf').value='';setAttFile(f)};
+$('attdel').onclick=()=>{att=null;showAtt()};
+$('attview').onclick=()=>viewImg(att);
 const last=ls.get('iet.last',{out:'food',in:'salary'});
 const accOpts=sel=>accs().map(a=>`<option value="${esc(a.id)}" ${a.id===sel?'selected':''}>${esc(a.n)} (${mnow(balances()[a.id]||0)})</option>`).join('');
 function setType(t){ft=t;for(const b of document.querySelectorAll('.type button'))b.setAttribute('aria-pressed',b.dataset.t===t);
@@ -882,6 +923,7 @@ for(const b of document.querySelectorAll('.type button'))b.onclick=()=>setType(b
 function openSheet(it,pre={}){ed=it||null;$('err').textContent='';slipRef=it&&it.ref||'';$('slipst').textContent='';$('slipst').className='slipst';
  $('sht').textContent=it?'แก้ไขรายการ':pre.t==='tr'?'โอนเงินระหว่างบัญชี':pre.dt?'จ่ายหนี้':'เพิ่มรายการ';$('del').hidden=!it;
  recFrom=pre.rec||null;$('rep').checked=!!pre.repeat;
+ att=null;showAtt();const tok=++attTok;if(it&&it.img)IMG.get(it.id).then(v=>{if(tok===attTok&&v){att=v;showAtt()}});
  ft=it?it.t:pre.t||'out';fc=it?it.c:pre.c||last[ft]||'food';
  $('amt').value=it?fmtAmt(it.a):pre.a?fmtAmt(pre.a):'';$('note').value=it?it.n:pre.n||'';
  const w=it?wOf(it):pre.w&&accs().some(a=>a.id===pre.w)?pre.w:last.w&&accs().some(a=>a.id===last.w)?last.w:accs()[0].id;
@@ -922,6 +964,7 @@ $('sheet').onsubmit=e=>{e.preventDefault();
  const [y,m]=d.split('-').map(Number);Y=y;M=m-1;
  if(slipRef)it.ref=slipRef;
  const cbB=ft==='out'&&setup.cb.find(x=>x.c===fc);
+ if(att){it.img=1;const v=att;IMG.put(it.id,v).catch(()=>toast('บันทึกรูปไม่ได้ พื้นที่ในเครื่องอาจเต็ม'))}else if(ed&&ed.img)IMG.del(it.id);
  save(it);closeSheet();
  if(recFrom){setRec(recFrom,{lm:curKey()})}
  else if(!ed&&ft!=='tr'&&$('rep').checked){const r={id:uid(),t:ft,a,c:fc,w,n:it.n,day:Number(d.slice(8)),lm:d.slice(0,7)};if(it.dt)r.dt=it.dt;setup={...setup,rec:[...setup.rec,r]};saveSetup()}
@@ -1024,7 +1067,7 @@ function hideSlip(){sampleFn=null;$('slipbox').hidden=true;$('slipquick').hidden
 function slipSay(t,cls=''){$('slipst').textContent=t;$('slipst').className='slipst '+cls}
 $('slipbtn').onclick=()=>{if(!slipBusy)$('slipf').click()};
 $('slipquick').onclick=()=>{openSheet();$('slipf').click()};
-$('slipf').onchange=()=>{const f=$('slipf').files[0];$('slipf').value='';if(f)readSlip(f)};
+$('slipf').onchange=()=>{const f=$('slipf').files[0];$('slipf').value='';if(f){setAttFile(f);readSlip(f)}};
 async function readSlip(file){
  if(!sampleFn)return;slipBusy=true;$('slipbtn').disabled=true;$('sliplbl').textContent='กำลังอ่านสลิป...';$('slipbtn').querySelector('svg').classList.add('spin');
  slipSay('อาจใช้เวลาสักครู่ ครั้งแรกจะมีหน้าต่างขออนุญาตให้ Claude อ่านรูป');
@@ -1070,20 +1113,22 @@ async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);toast(o
 $('copycsv').onclick=()=>{const r=[...items.values()].sort((a,b)=>a.d.localeCompare(b.d));
  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const T={in:'รายรับ',out:'รายจ่าย',tr:'โอน'};
  copy(['วันที่,ประเภท,หมวดหมู่,จำนวนเงิน,บัญชี,โอนไปที่,หนี้,หมายเหตุ',...r.map(i=>[i.d,T[i.t],q(cat(i.t,i.c).n),i.a,q(accName(wOf(i))),q(i.w2?accName(i.w2):''),q(i.dt?debtName(i.dt):''),q(i.n)].join(','))].join('\n'),'คัดลอก CSV แล้ว นำไปวางใน Excel หรือ Google Sheets ได้')};
-$('copyjson').onclick=()=>(ls.set('iet.lastbk',Date.now()),copy)(JSON.stringify({items:[...items.values()].map(i=>({id:i.id,...body(i)})),setup}),'คัดลอกข้อมูลสำรองแล้ว');
+async function backupData(){const imgs={};for(const i of items.values())if(i.img){const v=await IMG.get(i.id);if(v)imgs[i.id]=v}
+ return JSON.stringify({items:[...items.values()].map(i=>({id:i.id,...body(i)})),setup,imgs})}
+$('copyjson').onclick=async()=>{ls.set('iet.lastbk',Date.now());copy(await backupData(),'คัดลอกข้อมูลสำรองแล้ว (รวมรูปบิล)')};
 $('showimp').onclick=()=>{$('imp').hidden=!$('imp').hidden;$('impt').value=''};
 $('doimp').onclick=async()=>{let d;try{d=JSON.parse($('impt').value)}catch(e){toast('ข้อมูลไม่ถูกต้อง');return}
  const arr=Array.isArray(d)?d:d&&Array.isArray(d.items)?d.items:null;if(!arr){toast('ข้อมูลไม่ถูกต้อง');return}
  if(d.setup){const s=cleanSetup(d.setup);const ha=new Set(setup.acc.map(a=>a.id)),hd=new Set(setup.debts.map(a=>a.id));
   setup={budget:setup.budget||s.budget||0,acc:[...(setup.acc.length?setup.acc:accs()),...s.acc.filter(a=>!ha.has(a.id)&&a.id!=='cash')],debts:[...setup.debts,...s.debts.filter(a=>!hd.has(a.id))],cats:[...(setup.cats||[]),...s.cats.filter(a=>!(setup.cats||[]).some(b=>b.id===a.id))],rec:[...setup.rec,...s.rec.filter(a=>!setup.rec.some(b=>b.id===a.id))],cb:[...setup.cb,...s.cb.filter(a=>!setup.cb.some(b=>b.c===a.c))]};saveSetup()}
- let n=0;for(const o of arr){const c=clean(o||{});if(!c)continue;const id=/^[A-Za-z0-9_-]{1,60}$/.test(o.id)&&o.id!=='setup'?o.id:uid();if(items.has(id))continue;await save({id,...c});n++}
+ let n=0;for(const o of arr){const c=clean(o||{});if(!c)continue;const id=/^[A-Za-z0-9_-]{1,60}$/.test(o.id)&&o.id!=='setup'?o.id:uid();if(items.has(id))continue;const im=d&&d.imgs&&d.imgs[o.id];if(typeof im==='string'&&im.startsWith('data:image/'))await IMG.put(id,im).catch(()=>{});else delete c.img;await save({id,...c});n++}
  toast(`นำเข้า ${n} รายการ`);$('imp').hidden=true};
 
 /* standalone (outside Claude): file backup */
 if(!window.claude){
  $('dljson').hidden=false;$('upjson').hidden=false;
  $('syncnote').textContent='ข้อมูลเก็บไว้ในมือถือเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย กด “ดาวน์โหลดไฟล์สำรอง” เก็บไว้เป็นระยะ';
- $('dljson').onclick=()=>{try{const b=new Blob([JSON.stringify({items:[...items.values()].map(i=>({id:i.id,...body(i)})),setup})],{type:'application/json'});
+ $('dljson').onclick=async()=>{try{const b=new Blob([await backupData()],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='money-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);ls.set('iet.lastbk',Date.now());toast('ดาวน์โหลดไฟล์สำรองแล้ว')}catch(e){toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน')}};
  $('upjson').onclick=()=>$('impf').click();
  $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f)return;$('impt').value=await f.text();$('doimp').click()};
@@ -1123,6 +1168,7 @@ function cbHint(){const h=$('cbhint');const b=ft==='out'&&setup.cb.find(x=>x.c==
 $('amt').addEventListener('input',cbHint);
 const repText=()=>{$('repd').textContent=`แอปจะเตือนให้บันทึกทุกวันที่ ${Number(($('date').value||today()).slice(8))} ของเดือน`};$('date').addEventListener('change',repText);$('rep').addEventListener('change',repText);$('date').addEventListener('change',cbHint);
 window.__recReady=true;render();
+if(!window.claude)setTimeout(async()=>{for(const k of await IMG.keys())if(!items.has(k))IMG.del(k)},8000);
 /* reminders: backup every 30 days, and Safari vs home-screen storage on iPhone */
 function showBanner(){const bn=$('banner');bn.hidden=true;if(window.claude)return;
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
