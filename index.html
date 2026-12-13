@@ -960,7 +960,7 @@ function openSheet(it,pre={}){ed=it||null;$('err').textContent='';slipRef=it&&it
  $('w2sel').innerHTML=accOpts(w2);$('w2sel').value=w2;
  const mk=mkey(Y,M);$('date').value=it?it.d:pre.d||(today().slice(0,7)===mk?today():mk+'-01');
  setType(ft);$('dsel').value=it&&it.dt?it.dt:pre.dt||'';sync();if(pre.dt)$('dsel').value=pre.dt;if(it&&!it.dt)$('dsel').value='';debtHint();
- repText();$('modal').classList.add('open');setTimeout(()=>$('amt').focus(),150)}
+ repText();$('modal').classList.add('open')}
 function closeSheet(){$('modal').classList.remove('open')}
 $('add').onclick=()=>openSheet();
 for(const x of document.querySelectorAll('[data-close]'))x.onclick=closeSheet;
@@ -1026,15 +1026,15 @@ function openEdit(mode,id,t){em=mode;eid=id||null;$('e-err').textContent='';
   $('e-kindbox').querySelector('.l').textContent='หมวดหมู่';$('e-amtl').textContent='งบต่อเดือน';$('e-amt').value=x?fmtAmt(x.a):'';
   $('e-hint').textContent='แถบจะเป็นสีส้มเมื่อใช้ไป 80% และเป็นสีแดงเมื่อเกินงบ';
   ek=x?x.c:(CL.out.find(c=>c.id!=='debt'&&!setup.cb.some(b=>b.c===c.id))||CL.out[0]).id;drawKinds();$('e-del').hidden=!x;
-  $('modal2').classList.add('open');setTimeout(()=>$('e-amt').focus(),150);return}
+  $('modal2').classList.add('open');return}
  if(mode==='cat'){const x=id?setup.cats.find(c=>c.id===id):null;etype=x?x.t:t||'out';
   $('sh2t').textContent=(x?'แก้ไขหมวดหมู่':'เพิ่มหมวดหมู่')+(etype==='in'?'รายรับ':'รายจ่าย');$('e-kindbox').hidden=false;$('e-notebox').hidden=true;
   $('e-name').placeholder=etype==='in'?'เช่น ค่าเช่าห้อง, ปันผล':'เช่น ค่าน้ำมัน, ของใช้ลูก';$('e-name').value=x?x.n:'';$('e-hint').textContent='';
   ek=x?x.i:'star';ecol=x?x.c:PICK_C[(setup.cats||[]).length%PICK_C.length];drawCols();drawKinds();$('e-del').hidden=!x;
-  $('modal2').classList.add('open');setTimeout(()=>$('e-name').focus(),150);return}
+  $('modal2').classList.add('open');return}
  if(mode==='budget'){$('sh2t').textContent='งบใช้จ่ายต่อวัน';$('e-kindbox').hidden=true;$('e-notebox').hidden=true;$('e-amtl').textContent='วันหนึ่งตั้งใจใช้ไม่เกิน';
   $('e-hint').textContent='การ์ด “วันนี้ใช้ไป” จะบอกว่าเหลือใช้ได้อีกเท่าไร และเปลี่ยนเป็นสีแดงเมื่อเกินงบ ใส่ 0 หรือกด “ลบ” เพื่อปิดงบ';
-  $('e-amt').value=setup.budget?fmtAmt(setup.budget):'';$('e-del').hidden=!setup.budget;$('modal2').classList.add('open');setTimeout(()=>$('e-amt').focus(),150);return}
+  $('e-amt').value=setup.budget?fmtAmt(setup.budget):'';$('e-del').hidden=!setup.budget;$('modal2').classList.add('open');return}
  const acc=mode==='acc',x=id?(acc?accs():setup.debts).find(o=>o.id===id):null;
  $('sh2t').textContent=(x?'แก้ไข':'เพิ่ม')+(acc?'บัญชี':'หนี้');
  $('e-kindbox').hidden=false;$('e-notebox').hidden=acc;
@@ -1043,7 +1043,7 @@ function openEdit(mode,id,t){em=mode;eid=id||null;$('e-err').textContent='';
  $('e-hint').textContent=acc?'ใส่ยอดเงินที่มีอยู่ตอนเริ่มบันทึก รายรับ รายจ่าย และการโอนที่บันทึกจะบวกลบจากยอดนี้ให้เอง':'ยอดนี้จะลดลงเมื่อบันทึกรายจ่ายหมวด “ชำระหนี้” ที่เลือกหนี้รายการนี้';
  $('e-name').value=x?x.n:'';$('e-amt').value=x?fmtAmt(x.o):'';$('e-note').value=x&&x.note||'';
  ek=acc?(x?x.k:'cash'):(x&&x.k?x.k:'credit');drawKinds();$('e-del').hidden=!x;
- $('modal2').classList.add('open');setTimeout(()=>$('e-name').focus(),150)}
+ $('modal2').classList.add('open')}
 function closeEdit(){$('modal2').classList.remove('open')}
 for(const x of document.querySelectorAll('[data-close2]'))x.onclick=closeEdit;
 $('todaycard').onclick=()=>openEdit('budget');
